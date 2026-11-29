@@ -23,9 +23,9 @@ Alle Einstellungen stehen oben in `assets/js/main.js` im Objekt `CONFIG`.
 
 1. **Öffnungszeiten**: eingetragen (Mo–Fr 09:00–17:30). Änderungen nur in `oeffnungszeiten` vornehmen, sie gelten dann automatisch auf allen Seiten, im Info-Schild und in der Anzeige „Jetzt geöffnet / Geschlossen“.
 2. **Terminvereinbarung**: bewusst ohne Online-Formular. `termin.html` verweist auf Telefon und Öffnungszeiten.
-3. **Gutachten-Link**: in `leistungen.html` den Platzhalter „Link zur Gutachten-Website folgt“ durch den echten Link ersetzen.
-4. **Fotos**: Alle „Foto folgt“-Platzhalter sind entfernt, es werden nur echte Werkstattfotos gezeigt.
-   - Sehr empfehlenswert: ein Foto von Andre Osthus (Startseite „Ihr Ansprechpartner“ und `werkstatt.html` „Über uns“), ein Teamfoto und eine Außenansicht mit Stele. Neue Bilder als JPG und WebP in `assets/img/` ablegen und dort die bestehenden Bilder austauschen.
+3. **Gutachten-Link**: Sobald das Gutachterbüro eine eigene Website hat, in `leistungen.html` beim Abschnitt „Gutachten“ den Anruf-Link durch den Link zur Website ersetzen.
+4. **Fotos**: Alle Platzhalter sind durch echte Fotos ersetzt. Kennzeichen, mögliche Personen, Unterlagen im Büro und fremde Logos (Micha's, DEKRA, Firmenwagen) sind unkenntlich gemacht.
+   - Noch empfehlenswert: ein Foto von Andre Osthus (nur mit seiner schriftlichen Einwilligung).
 5. **Impressum/Datenschutz**: USt-IdNr., Handwerkskammer Dortmund und Hoster (Netlify) sind eingetragen. Gelb markierte Stellen ergänzen und rechtlich prüfen lassen.
 6. **Aussagen prüfen** (Wettbewerbsrecht, § 5 UWG):
    - „Meisterbetrieb“ nur mit Eintragung in die Handwerksrolle.
