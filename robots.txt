@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://werkstatt-osthus.de/sitemap.xml

@@ -11,9 +11,10 @@ Kein Build-Schritt nötig: Ordnerinhalt auf einen beliebigen Webspace hochladen 
 | `index.html` | Startseite: Hero mit Typenschild, Leistungsübersicht, Galerie, Ablauf, Öffnungszeiten, Kontakt |
 | `leistungen.html` | Alle Leistungen im Detail, jeweils mit Button „Termin anfragen“ |
 | `werkstatt.html` | Über uns, Galerie |
-| `termin.html` | Terminanfrage als „Werkstattauftrag“ |
+| `termin.html` | Termin vereinbaren per Telefon |
 | `anfahrt.html` | Kontakt, Google-Maps-Route, Karte (lädt erst nach Klick), Öffnungszeiten |
 | `impressum.html`, `datenschutz.html` | Rechtstexte (Platzhalter gelb markiert) |
+| `rechtliche-hinweise.html` | Haftung für Inhalte und Links, Urheberrecht, Bildnachweis (unten auf jeder Seite verlinkt) |
 | `hinweis-hu-au.html` | Rechtlicher Hinweis zur HU/AU (§ 29 StVZO, DEKRA und KÜS), verlinkt unten auf jeder Seite |
 
 ## Vor dem Livegang ausfüllen
@@ -21,14 +22,10 @@ Kein Build-Schritt nötig: Ordnerinhalt auf einen beliebigen Webspace hochladen 
 Alle Einstellungen stehen oben in `assets/js/main.js` im Objekt `CONFIG`.
 
 1. **Öffnungszeiten**: eingetragen (Mo–Fr 09:00–17:30). Änderungen nur in `oeffnungszeiten` vornehmen, sie gelten dann automatisch auf allen Seiten, im Info-Schild und in der Anzeige „Jetzt geöffnet / Geschlossen“.
-2. **Terminformular (Web3Forms)**:
-   - Auf <https://web3forms.com> mit `info@meisterwerkstatt-osthus.de` kostenlos einen Access Key erstellen.
-   - Den Schlüssel bei `web3formsKey` eintragen.
-   - Jede Anfrage kommt dann als E-Mail an. Sie enthält einen Link **„TERMIN BESTÄTIGEN“**, der eine fertig formulierte Bestätigungs-Mail an den Kunden öffnet. Nur noch auf „Senden“ klicken. Daneben gibt es einen Link „Anderen Termin vorschlagen“. Einfaches „Antworten“ geht ebenfalls direkt an den Kunden.
-   - Solange kein Schlüssel eingetragen ist, bietet das Formular den Versand über das E-Mail-Programm des Kunden an.
-3. **Gutachten-Link**: in `leistungen.html` den Platzhalter „Link zur Gutachten-Website folgt“ durch den echten Link ersetzen.
-4. **Fotos**: Alle „Foto folgt“-Platzhalter sind entfernt, es werden nur echte Werkstattfotos gezeigt.
-   - Sehr empfehlenswert: ein Foto von Andre Osthus (Startseite „Ihr Ansprechpartner“ und `werkstatt.html` „Über uns“), ein Teamfoto und eine Außenansicht mit Stele. Neue Bilder als JPG und WebP in `assets/img/` ablegen und dort die bestehenden Bilder austauschen.
+2. **Terminvereinbarung**: bewusst ohne Online-Formular. `termin.html` verweist auf Telefon und Öffnungszeiten.
+3. **Gutachten-Link**: Sobald das Gutachterbüro eine eigene Website hat, in `leistungen.html` beim Abschnitt „Gutachten“ den Anruf-Link durch den Link zur Website ersetzen.
+4. **Fotos**: Alle Platzhalter sind durch echte Fotos ersetzt. Kennzeichen, mögliche Personen, Unterlagen im Büro und fremde Logos (Micha's, DEKRA, Firmenwagen) sind unkenntlich gemacht.
+   - Noch empfehlenswert: ein Foto von Andre Osthus (nur mit seiner schriftlichen Einwilligung).
 5. **Impressum/Datenschutz**: USt-IdNr., Handwerkskammer Dortmund und Hoster (Netlify) sind eingetragen. Gelb markierte Stellen ergänzen und rechtlich prüfen lassen.
 6. **Aussagen prüfen** (Wettbewerbsrecht, § 5 UWG):
    - „Meisterbetrieb“ nur mit Eintragung in die Handwerksrolle.
@@ -49,3 +46,13 @@ Liegen in `assets/img/` als JPG und WebP. Alle Kennzeichen sind verpixelt, Metad
 - Schriften liegen lokal in `assets/fonts/`, es gibt keine Verbindung zu Google Fonts.
 - Google Maps wird erst nach Klick auf „Karte anzeigen“ geladen.
 - Keine Cookies, kein Tracking.
+
+## Sicherheit
+
+Die Website ist rein statisch: kein Admin-Bereich, kein Login, keine Datenbank, keine Preise, keine KI, keine Server-Schlüssel.
+
+- `_headers`: Sicherheits-Header für Netlify (Content-Security-Policy, Schutz vor Einbetten in fremde Seiten, HSTS u. a.).
+- `_redirects`: `/admin`, `/login`, `/wp-admin`, `/.env`, `/.git`, `README.md` usw. liefern immer „Seite nicht gefunden“ (`404.html`).
+- Kein Formular und keine Eingabefelder: Es gibt keine Stelle, an der Besucher Daten oder Code einschleusen können.
+- Kein Formulardienst und keine API-Schlüssel im Browser.
+- `.gitignore` schließt `.env` und Schlüsseldateien aus. Geheimnisse gehören nie ins Repo.
