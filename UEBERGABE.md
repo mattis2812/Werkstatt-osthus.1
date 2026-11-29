@@ -24,7 +24,7 @@ Stand: 29.11.2026
 ## Technische Übergabe
 
 1. Pull Request auf GitHub in `main` übernehmen, Netlify veröffentlicht automatisch.
-2. Domain `meisterwerkstatt-osthus.de` in Netlify verbinden (A-Eintrag `@` und CNAME `www` beim Domain-Anbieter, E-Mail-Einträge nicht ändern).
+2. Domain `werkstatt-osthus.de` in Netlify verbinden (A-Eintrag `@` und CNAME `www` beim Domain-Anbieter, E-Mail-Einträge nicht ändern).
 3. Altes Vorschau-Projekt `osthus-werkstatt-vorschau` im Konto des Designers löschen.
 4. Andre Osthus ändert das Passwort des Google-Kontos und aktiviert die Bestätigung in zwei Schritten.
 5. Zwei-Faktor-Anmeldung auch bei GitHub aktivieren.
