@@ -45,7 +45,7 @@ Liegen in `assets/img/` als JPG und WebP. Alle Kennzeichen sind verpixelt, Metad
 
 - Schriften liegen lokal in `assets/fonts/`, es gibt keine Verbindung zu Google Fonts.
 - Google Maps wird erst nach Klick auf „Karte anzeigen“ geladen.
-- Keine Cookies, kein Tracking.
+- Keine Cookies, kein Tracking. Ein Cookie-Banner fragt nur die Einwilligung für Google Maps ab; die Auswahl wird im localStorage gespeichert (Schlüssel `osthus-einwilligung`). Widerruf über „Cookie-Einstellungen“ im Footer.
 
 ## Sicherheit
 

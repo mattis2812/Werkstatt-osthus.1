@@ -862,3 +862,34 @@ body::before {
 .catalog__item { border-top: 3px solid transparent; }
 .catalog__item:hover { border-top-color: var(--accent); background: var(--surface); }
 .catalog__item--feature:hover { background: var(--graphite-2); }
+
+/* ---------- Cookie-Banner (Einwilligung Google Maps) ---------- */
+.consent {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
+  background: var(--surface); color: var(--ink);
+  border-top: 4px solid var(--accent);
+  box-shadow: 0 -12px 30px -12px rgba(0, 0, 0, .35);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  max-height: 85vh; overflow-y: auto;
+}
+.consent__inner {
+  max-width: calc(var(--wrap) + 64px); margin-inline: auto;
+  padding: 20px max(16px, env(safe-area-inset-left, 0px)) 20px max(16px, env(safe-area-inset-right, 0px));
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 32px; align-items: center;
+}
+.consent__titel { grid-column: 1 / -1; font-size: 1.2rem; }
+.consent__text { display: grid; gap: 8px; font-size: .95rem; color: var(--muted); max-width: 75ch; }
+.consent__text strong { color: var(--ink); }
+.consent__links a { color: var(--accent); font-weight: 600; }
+.consent__buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+/* Beide Schaltflächen bewusst gleich groß und gleich gestaltet (keine Bevorzugung der Einwilligung) */
+.consent__btn { min-width: 200px; }
+@media (max-width: 760px) {
+  .consent__inner { grid-template-columns: minmax(0, 1fr); }
+  .consent__buttons { display: grid; grid-template-columns: 1fr 1fr; }
+  .consent__btn { min-width: 0; padding-inline: 10px; }
+}
+.linklike {
+  background: none; border: 0; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer;
+}
+.linklike:hover { color: var(--on-graphite); text-decoration: underline; text-underline-offset: 3px; }

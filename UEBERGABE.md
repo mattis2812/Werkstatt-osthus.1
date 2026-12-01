@@ -6,7 +6,7 @@ Stand: 29.11.2026
 
 - Website mit 9 Seiten: Start, Leistungen, Werkstatt, Termin, Kontakt & Anfahrt, Impressum, Datenschutz, Rechtliche Hinweise, Hinweis HU/AU (dazu eine 404-Seite).
 - Gehostet bei Netlify im Konto der Werkstatt („Andi's team“), automatisch veröffentlicht aus GitHub (`main`).
-- Keine Formulare, keine Cookies, kein Tracking, keine Datenbank, kein Admin-Bereich.
+- Keine Formulare, keine eigenen Cookies, kein Tracking, keine Datenbank, kein Admin-Bereich. Cookie-Banner nur für die Einwilligung in Google Maps.
 - Sicherheits-Header und gesperrte Admin-Pfade (`_headers`, `_redirects`).
 - Fotos: Kennzeichen, mögliche Personen, Unterlagen im Büro und fremde Logos sind unkenntlich gemacht.
 - Rechtstexte: Impressum (mit USt-IdNr. und Handwerkskammer Dortmund), Datenschutz (Netlify, Google Maps per Klick), Rechtliche Hinweise (DSA statt TMG), Hinweis HU/AU (DEKRA, KÜS).

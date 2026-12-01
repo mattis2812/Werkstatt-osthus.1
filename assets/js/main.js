@@ -134,20 +134,92 @@ function fallbackCopy(text, done) {
   ta.remove();
 }
 
-/* ---------- Google Maps (erst nach Klick laden) ---------- */
+/* ---------- Einwilligung (Cookie-Banner) und Google Maps ----------
+   Die Website selbst setzt keine Cookies und nutzt kein Tracking.
+   Einziger einwilligungspflichtiger Dienst ist die Google-Karte (Drittanbieter, USA-Übermittlung, Google-Cookies).
+   Die Entscheidung wird nur nach einem Klick im Browser gespeichert (§ 25 Abs. 2 Nr. 2 TDDDG, Nachweis nach Art. 7 Abs. 1 DSGVO). */
+const CONSENT_KEY = "osthus-einwilligung";
+const CONSENT_VERSION = 1;
+function leseEinwilligung() {
+  try {
+    const v = JSON.parse(localStorage.getItem(CONSENT_KEY) || "null");
+    return v && v.version === CONSENT_VERSION ? v : null;
+  } catch { return null; }
+}
+function speichereEinwilligung(maps) {
+  try { localStorage.setItem(CONSENT_KEY, JSON.stringify({ version: CONSENT_VERSION, maps, zeit: new Date().toISOString() })); } catch { /* Speichern nicht möglich: Banner erscheint beim nächsten Mal erneut */ }
+}
+
+function ladeKarte(box) {
+  if (box.querySelector("iframe")) return;
+  const iframe = document.createElement("iframe");
+  iframe.src = "https://www.google.com/maps?q=" + encodeURIComponent("Klutestraße 5, 59063 Hamm") + "&z=16&output=embed";
+  iframe.title = "Karte: Meisterwerkstatt Osthus, Klutestraße 5, Hamm";
+  iframe.loading = "lazy";
+  iframe.referrerPolicy = "no-referrer-when-downgrade";
+  const hinweis = box.querySelector(".map__consent");
+  if (hinweis) hinweis.remove();
+  box.appendChild(iframe);
+}
+function ladeAlleKarten() { document.querySelectorAll("[data-map]").forEach(ladeKarte); }
+
+// Klick auf „Karte anzeigen“ gilt als Einwilligung nur für diesen einen Seitenaufruf.
 document.querySelectorAll("[data-map]").forEach((box) => {
   const btn = box.querySelector("[data-map-load]");
-  if (!btn) return;
-  btn.addEventListener("click", () => {
-    const iframe = document.createElement("iframe");
-    iframe.src = "https://www.google.com/maps?q=" + encodeURIComponent("Klutestraße 5, 59063 Hamm") + "&z=16&output=embed";
-    iframe.title = "Karte: Meisterwerkstatt Osthus, Klutestraße 5, Hamm";
-    iframe.loading = "lazy";
-    iframe.referrerPolicy = "no-referrer-when-downgrade";
-    box.querySelector(".map__consent").remove();
-    box.appendChild(iframe);
-  });
+  if (btn) btn.addEventListener("click", () => ladeKarte(box));
 });
+
+(() => {
+  const basis = document.querySelector('link[rel="stylesheet"]')?.getAttribute("href")?.startsWith("/") ? "/" : "";
+  let banner = null;
+
+  function schliessen() {
+    if (!banner) return;
+    banner.remove(); banner = null;
+    document.body.classList.remove("has-consent");
+  }
+
+  function entscheiden(maps) {
+    const vorher = leseEinwilligung();
+    speichereEinwilligung(maps);
+    schliessen();
+    if (maps) ladeAlleKarten();
+    else if (vorher && vorher.maps && document.querySelector("[data-map] iframe")) location.reload(); // Widerruf: Karte entfernen
+  }
+
+  function zeigen() {
+    if (banner) return;
+    const aktuell = leseEinwilligung();
+    banner = document.createElement("section");
+    banner.className = "consent";
+    banner.setAttribute("role", "dialog");
+    banner.setAttribute("aria-labelledby", "consent-titel");
+    banner.setAttribute("aria-describedby", "consent-text");
+    banner.innerHTML = `
+      <div class="consent__inner">
+        <h2 id="consent-titel" class="consent__titel">Datenschutz-Einstellungen</h2>
+        <div id="consent-text" class="consent__text">
+          <p>Diese Website verwendet <strong>keine</strong> Tracking-, Analyse- oder Werbe-Cookies.</p>
+          <p>Auf der Seite „Kontakt &amp; Anfahrt“ können wir eine Karte von <strong>Google Maps</strong> anzeigen. Dabei werden Daten wie Ihre IP-Adresse an Google übertragen, auch in die USA, und Google kann Cookies setzen. Dafür brauchen wir Ihre Einwilligung. Sie ist freiwillig und jederzeit über „Cookie-Einstellungen“ unten auf jeder Seite widerrufbar.</p>
+          <p class="consent__links"><a href="${basis}datenschutz.html">Datenschutzerklärung</a> · <a href="${basis}impressum.html">Impressum</a>${aktuell ? ` · Aktuelle Auswahl: Google Maps ${aktuell.maps ? "erlaubt" : "abgelehnt"}` : ""}</p>
+        </div>
+        <div class="consent__buttons">
+          <button type="button" class="btn consent__btn" data-consent="nein">Ablehnen</button>
+          <button type="button" class="btn consent__btn" data-consent="ja">Google Maps erlauben</button>
+        </div>
+      </div>`;
+    banner.querySelector('[data-consent="nein"]').addEventListener("click", () => entscheiden(false));
+    banner.querySelector('[data-consent="ja"]').addEventListener("click", () => entscheiden(true));
+    document.body.appendChild(banner);
+    document.body.classList.add("has-consent");
+  }
+
+  document.querySelectorAll("[data-consent-open]").forEach((el) => el.addEventListener("click", (e) => { e.preventDefault(); zeigen(); }));
+
+  const e = leseEinwilligung();
+  if (!e) zeigen();
+  else if (e.maps) ladeAlleKarten();
+})();
 
 /* ---------- Jahr im Footer ---------- */
 document.querySelectorAll("[data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });
